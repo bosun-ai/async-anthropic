@@ -3,29 +3,14 @@ use async_anthropic::{
     types::{GetModelResponse, ListModelsResponse},
     Client,
 };
-use async_trait::async_trait;
 use wiremock::{
     matchers::{header, method, path},
     Mock, MockServer, ResponseTemplate,
 };
 
-#[async_trait]
-pub trait MockApp {
-    async fn setup() -> MockServer;
-}
-
-struct TestSetup;
-
-#[async_trait]
-impl MockApp for TestSetup {
-    async fn setup() -> MockServer {
-        MockServer::start().await
-    }
-}
-
 #[tokio::test]
 async fn test_successful_list_models_request() {
-    let server = TestSetup::setup().await;
+    let server = MockServer::start().await;
     let secret_key = "test_secret";
 
     // Mock successful list models response
@@ -55,7 +40,7 @@ async fn test_successful_list_models_request() {
 
 #[tokio::test]
 async fn test_successful_get_model_request() {
-    let server = TestSetup::setup().await;
+    let server = MockServer::start().await;
     let secret_key = "test_secret";
 
     // Mock successful get model response
@@ -83,7 +68,7 @@ async fn test_successful_get_model_request() {
 
 #[tokio::test]
 async fn test_error_handling_bad_request() {
-    let server = TestSetup::setup().await;
+    let server = MockServer::start().await;
     let secret_key = "test_secret";
 
     // Mock 400 Bad Request response
@@ -106,13 +91,13 @@ async fn test_error_handling_bad_request() {
     assert!(
         matches!(result.as_ref().unwrap_err(), AnthropicError::BadRequest(_)),
         "actual: {:?}",
-        &result
+        result
     );
 }
 
 #[tokio::test]
 async fn test_error_handling_unauthorized() {
-    let server = TestSetup::setup().await;
+    let server = MockServer::start().await;
     let secret_key = "test_secret";
 
     // Mock 401 Unauthorized response
@@ -135,13 +120,13 @@ async fn test_error_handling_unauthorized() {
     assert!(
         matches!(result.as_ref().unwrap_err(), AnthropicError::Unauthorized),
         "actual: {:?}",
-        &result
+        result
     );
 }
 
 #[tokio::test]
 async fn test_user_agent_header() {
-    let server = TestSetup::setup().await;
+    let server = MockServer::start().await;
     let secret_key = "test_secret";
 
     let expected_user_agent = concat!("async-anthropic/", env!("CARGO_PKG_VERSION"));
