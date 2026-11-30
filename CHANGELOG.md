@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.0](https://github.com/bosun-ai/async-anthropic/compare/v0.6.0...v0.7.0) - 2026-11-30
+
+### Other
+
+- (feat) Modernizing request options and streaming response types ([#30](https://github.com/bosun-ai/async-anthropic/pull/30))
+- *(deps)* Bump actions/checkout from 4 to 6 ([#23](https://github.com/bosun-ai/async-anthropic/pull/23))
+- Add User-Agent header to Anthropic API requests ([#29](https://github.com/bosun-ai/async-anthropic/pull/29))
+
 ## [0.6.0](https://github.com/bosun-ai/async-anthropic/compare/v0.5.0...v0.6.0) - 2025-05-03
 
 ### Added
