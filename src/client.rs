@@ -110,11 +110,11 @@ impl Client {
     }
 
     /// Call the messages api
-    pub fn messages(&self) -> Messages {
+    pub fn messages(&self) -> Messages<'_> {
         Messages::new(self)
     }
 
-    pub fn models(&self) -> Models {
+    pub fn models(&self) -> Models<'_> {
         Models::new(self)
     }
 
@@ -131,8 +131,8 @@ impl Client {
     fn format_url(&self, path: &str) -> String {
         format!(
             "{}/{}",
-            &self.base_url.trim_end_matches('/'),
-            &path.trim_start_matches('/')
+            self.base_url.trim_end_matches('/'),
+            path.trim_start_matches('/')
         )
     }
 

@@ -1,8 +1,8 @@
-use dotenv::dotenv;
 use async_anthropic::{
     types::{CreateMessagesRequestBuilder, MessageBuilder, MessageRole, Thinking},
     Client,
 };
+use dotenv::dotenv;
 use tokio_stream::StreamExt as _;
 
 #[tokio::main]
@@ -18,7 +18,9 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             .content("What is 15 * 37? Think step by step.")
             .build()
             .unwrap()])
-        .thinking(Thinking::Enabled { budget_tokens: 2048 })
+        .thinking(Thinking::Enabled {
+            budget_tokens: 2048,
+        })
         .build()
         .unwrap();
 
